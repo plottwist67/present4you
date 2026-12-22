@@ -1,0 +1,280 @@
+:root {
+  /* Антарктическая серо-синяя палитра */
+  --sky-1: #dbe3ec;
+  --sky-2: #bfd0e1;
+  --sky-3: #9eb5cc;
+
+  --card-bg: rgba(244, 248, 252, 0.92);
+  --card-edge: #c9d6e4;
+  --border: rgba(122, 147, 173, 0.42);
+  --border-strong: rgba(74, 107, 140, 0.55);
+
+  --ink: #172433;
+  --ink-soft: #3f5368;
+  --ink-muted: #6c8096;
+  --arctic-blue: #29598a;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.55), transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(41, 89, 138, 0.16), transparent 50%),
+    linear-gradient(155deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--sky-3) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--arctic-blue);
+  color: #f4f8fc;
+}
+
+/* Фон с множеством мелких повёрнутых котов */
+.cats-bg {
+  position: fixed;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-cat {
+  position: absolute;
+  border-radius: 8px;
+  padding: 4px;
+  background: rgba(242, 246, 251, 0.88);
+  border: 1px solid rgba(110, 136, 163, 0.35);
+  box-shadow: 0 10px 24px rgba(20, 35, 52, 0.14);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.bg-cat img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 5px;
+  filter: saturate(0.92) contrast(1.02);
+}
+
+/* Деликатный снег поверх фона, но под или мягко вокруг открытки */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Сцена с 3D-перспективой */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 48px);
+}
+
+.postcard-perspective {
+  width: min(640px, 100%);
+  perspective: 1300px;
+}
+
+/* Сама 3D-открытка */
+.postcard {
+  position: relative;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 0 -2px rgba(176, 194, 214, 0.72),
+    0 11px 0 -2px rgba(96, 123, 150, 0.25),
+    0 34px 70px rgba(18, 33, 51, 0.24);
+}
+
+.postcard__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    transparent 68%
+  );
+  z-index: 3;
+}
+
+.postcard:hover .postcard__glare {
+  opacity: 1;
+}
+
+.postcard__inner {
+  position: relative;
+  padding: clamp(28px, 5vw, 46px);
+  transform-style: preserve-3d;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.sound-toggle {
+  position: absolute;
+  top: clamp(16px, 3vw, 24px);
+  right: clamp(16px, 3vw, 24px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(227, 236, 245, 0.85);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transform: translateZ(20px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sound-toggle:hover {
+  border-color: var(--arctic-blue);
+  color: var(--ink);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  background: var(--arctic-blue);
+  border-color: var(--arctic-blue);
+  color: #f4f8fc;
+}
+
+.sound-toggle__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.sound-toggle[aria-pressed="true"] .sound-toggle__dot {
+  opacity: 1;
+}
+
+.sound-toggle.is-hidden {
+  display: none;
+}
+
+.postcard__body {
+  transform-style: preserve-3d;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  transform: translateZ(34px);
+}
+
+.emoji-row {
+  margin: 16px 0 0;
+  font-size: clamp(0.92rem, 2.4vw, 1.1rem);
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  transform: translateZ(28px);
+}
+
+.emoji-row--bottom {
+  margin-top: 20px;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  font-size: clamp(1.06rem, 2vw, 1.28rem);
+  font-weight: 500;
+  color: var(--arctic-blue);
+  transform: translateZ(26px);
+}
+
+.message-body {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border);
+  transform: translateZ(20px);
+}
+
+.message-body p {
+  margin: 0 0 15px;
+  font-size: clamp(0.98rem, 1.6vw, 1.05rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.message-body p:last-child {
+  margin-bottom: 0;
+}
+
+.postcard__bottom {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  transform: translateZ(14px);
+}
+
+@media (max-width: 600px) {
+  .bg-cat {
+    padding: 3px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard,
+  .bg-cat {
+    transition: none !important;
+  }
+}

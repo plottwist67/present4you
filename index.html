@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С днем рождения, Сашуля! — 19</title>
+  <meta name="description" content="23 декабря — Сашуле 19 лет." />
+  <meta name="theme-color" content="#cfd9e5" />
+
+  <meta property="og:title" content="С днем рождения, Сашуля!" />
+  <meta property="og:description" content="Сегодня тебе исполняется 19 лет!" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2323364d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='28' fill='%23eef3f8'%3E19%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фон: мелкие повёрнутые фотки котов без текста -->
+  <div class="cats-bg" id="cats-bg" aria-hidden="true"></div>
+
+  <!-- Лёгкий антарктический снег -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Центральное 3D-полотно открытки -->
+  <main class="stage">
+    <div class="postcard-perspective">
+      <article class="postcard" id="postcard">
+        <!-- Ледяной блик по поверхности открытки -->
+        <div class="postcard__glare" id="postcard-glare" aria-hidden="true"></div>
+
+        <!-- Внутренняя 3D-толщина / кромка -->
+        <div class="postcard__inner">
+          <button
+            type="button"
+            class="sound-toggle is-hidden"
+            id="sound-toggle"
+            aria-label="Включить или выключить фоновый бит"
+            aria-pressed="true"
+          >
+            <span class="sound-toggle__dot" aria-hidden="true"></span>
+            <span id="sound-label">звук вкл</span>
+          </button>
+
+          <section class="postcard__body" aria-label="Поздравление">
+            <h1 class="title">С днём рождения, Сашуля!</h1>
+
+            <p class="emoji-row" aria-hidden="true">🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈</p>
+            <p class="subtitle">Сегодня тебе исполнилось 19 лет!</p>
+
+            <div class="message-body" id="greeting-text">
+              <p>
+                В первую очередь желаю тебе иметь идеальное окружение, которое всегда тебе поможет и не будет с тобой сраться 🥰.
+              </p>
+              <p>
+                Во-вторых, хочу пожелать тебе отличного здоровья, чтобы не было никаких проблем!
+              </p>
+              <p>
+                Ещё хочу пожелать тебе многаааа деняк, чтобы хватило на все твои хотелочки, какими бы они ни были 😎.
+              </p>
+              <p>
+                И напоследок желаю тебе незабываемо провести этот день, чтобы всё шло по твоим планам!
+              </p>
+            </div>
+
+            <p class="emoji-row emoji-row--bottom" aria-hidden="true">🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈🎁🎂🥳🎉🎈</p>
+          </section>
+
+          <footer class="postcard__bottom">
+            <span class="meta">23.12</span>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Фоновый бит (положи файл beat.mp3 рядом с index.html) -->
+  <audio id="bg-beat" autoplay loop preload="auto" src="beat.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
